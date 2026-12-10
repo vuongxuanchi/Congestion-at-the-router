@@ -1,4 +1,4 @@
-# Congestion at the router: FRCNC và DN-dCoD
+# Congestion at the router: FRCNC & DN-dCoD
 
 > Source code, data pointers and a reproduction guide for the PhD thesis *"An intelligent mechanism for congestion control at the router: FRCNC and DN-dCoD"* (Vương Xuân Chí, Nguyen Tat Thanh University). **FRCNC** classifies flows into Mice / Sheep / Elephant from raw packet sequences using federated learning; **DN-dCoD** is a DQN that tunes a dynamic CoDel (dCoDel) using the flow label. Everything is evaluated in NS-3 and by offline trace replay, not on router hardware. NS-3 traces: <https://doi.org/10.5281/zenodo.23831638>. 
 ---

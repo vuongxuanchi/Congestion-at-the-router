@@ -128,5 +128,5 @@ và luận án: Vương Xuân Chí, *Cơ chế thông minh điều khiển tắc
 
 ## 10. Liên hệ
 
-Vương Xuân Chí (vuongxuanchi). Mở Issue trong kho này nếu có câu hỏi về việc tái lập.
+Vương Xuân Chí. Email: vxchi@ntt.edu.vn
 

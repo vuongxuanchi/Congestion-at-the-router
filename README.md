@@ -5,7 +5,7 @@
 ---
 
 **Cơ chế thông minh điều khiển tắc nghẽn tại bộ định tuyến: FRCNC và DN-dCoD.**
-Mã nguồn, dữ liệu và hướng dẫn tái lập kết quả của luận án tiến sĩ của Vương Xuân Chí (Trường Đại học Nguyễn Tất Thành, khóa 22PIT1A), dưới sự hướng dẫn của TS. Nguyễn Kim Quốc và GS.TS. NGND Phan Thị Tươi.
+Mã nguồn, dữ liệu và hướng dẫn tái lập kết quả của luận án tiến sĩ của Vương Xuân Chí (Trường Đại học Nguyễn Tất Thành), dưới sự hướng dẫn của TS. Nguyễn Kim Quốc và GS.TS. NGND Phan Thị Tươi.
 
 Mã nguồn tại thẻ `luan-an` ứng với bản **Luận án V5**. Các bảng kết quả trong luận án có thể tái lập theo các bước ở mục 5.
 
@@ -111,7 +111,9 @@ Dùng bảng này để kiểm tra một lần chạy có tái lập được k�
 
 ## 8. Giấy phép
 
-[Thêm tệp LICENSE, ví dụ MIT cho mã nguồn và CC BY 4.0 cho dữ liệu trên Zenodo.]
+- Mã nguồn: License cc-by-4.0 Creative Commons Attribution 4.0 International
+- Dữ liệu vết NS-3 trên Zenodo: CC BY 4.0.
+- Bộ dữ liệu UKMDDoSDN: theo giấy phép của tác giả bộ dữ liệu (Mendeley Data); không phân phối lại trong kho này.
 
 ## 9. Trích dẫn
 

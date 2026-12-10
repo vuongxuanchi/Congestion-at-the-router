@@ -1,0 +1,9 @@
+# Versions used for the thesis results (Google Colab, Python 3.13)
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.16.3
+statsmodels==0.15.0
+matplotlib==3.10.0
+torch==2.14.1
+# xgboost (Experiment 1): add the version printed by `pip freeze | grep -i xgboost`

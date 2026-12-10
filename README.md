@@ -106,7 +106,6 @@ Dùng bảng này để kiểm tra một lần chạy có tái lập được k�
 - Kết quả thu từ NS-3 và phát lại vết ngoại tuyến; **chưa** đo trên phần cứng bộ định tuyến, và phần phát lại không có phản hồi TCP đầu cuối.
 - Mỗi biến thể DQN huấn luyện một lần; các kiểm định đa seed đo mức nhất quán theo kịch bản luồng đến, không đo phương sai của huấn luyện.
 - Nhãn Mice / Sheep / Elephant là nhãn hành vi xác định theo phân vị; mức khớp với chuẩn độc lập ở mức vừa phải (kappa 0,274 ở cấp cửa sổ, 0,464 ở cấp luồng).
-- Trong cấu hình này, CoDel và FQ-CoDel của NS-3 cho độ trễ cao hơn nhiều so với mục tiêu thiết kế; kết quả được ghi nhận như đo được và chưa giải thích nguyên nhân.
 
 ## 8. Giấy phép
 

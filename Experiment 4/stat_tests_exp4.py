@@ -1,3 +1,6 @@
+
+stat_tests_exp4.py
+100%
 """
 Thuc nghiem 4 - Danh gia do tin cay thong ke (muc 4.2.4).
 
@@ -268,3 +271,4 @@ if __name__ == "__main__":
         run_wide(a.wide_csv, higher_better=not a.lower_better)
     if not (a.cls or a.collect_aqm or a.collect_ablation or a.wide_csv):
         ap.print_help()
+Đang hiển thị stat_tests_exp4.py. 

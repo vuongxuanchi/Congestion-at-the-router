@@ -213,5 +213,5 @@ và luận án: Vương Xuân Chí, *Cơ chế thông minh điều khiển tắc
 
 ## 11. Liên hệ
 
-Mở Issue trong kho này nếu có câu hỏi về việc tái lập.
+Vương Xuân Chí- vxchi@ntt.edu.vn
 

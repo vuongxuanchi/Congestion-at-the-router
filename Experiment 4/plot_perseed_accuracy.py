@@ -1,3 +1,6 @@
+
+plot_perseed_accuracy.py
+100%
 %matplotlib inline
 
 import numpy as np
@@ -39,3 +42,4 @@ print("NS3  CNN  mean=%.4f std=%.4f" % (np.mean(ns3_cnn), np.std(ns3_cnn)))
 print("NS3  WCNN mean=%.4f std=%.4f" % (np.mean(ns3_wcnn), np.std(ns3_wcnn)))
 print("UKM  CNN  mean=%.4f std=%.4f" % (np.mean(ukm_cnn), np.std(ukm_cnn)))
 print("UKM  WCNN mean=%.4f std=%.4f" % (np.mean(ukm_wcnn), np.std(ukm_wcnn)))
+Đang hiển thị plot_perseed_accuracy.py.

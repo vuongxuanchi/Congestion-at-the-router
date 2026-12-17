@@ -1,9 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Ve 3D tu KET QUA THAT cua sweep_ctrl3.py (bo tu dieu chinh TU DONG ctrl3) - CHI HIEN THI, KHONG LUU FILE.
-  2x2 cho moi bo du lieu (NS-3, UKM):  [tre | mat goi] theo (cua so, buoc lambda)  va  [tre | mat goi] theo (he so nguong kappa, buoc lambda)
-  (moi be mat la TRUNG BINH cua bien con lai; cham do = cau hinh da chot; sao xanh = cau hinh tre thap nhat)
-Chay truc tiep (dan vao 1 cell Colab). Tu dong lay sweep_ctrl3_ns3.csv / sweep_ctrl3_ukm.csv (LUANAN_DATA_DIR hoac thu muc Drive).
-"""
+#Ve 3D tu KET QUA THAT cua sweep_ctrl3.py (bo tu dieu chinh TU DONG ctrl3) - CHI HIEN THI, KHONG LUU FILE.
+
 import os
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt

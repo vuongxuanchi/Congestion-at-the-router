@@ -1,17 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-UKM: doi chung "chi bo bao ve" + bo bao ve + tu dieu chinh (Buoc 2) tren du lieu UKM, 1 file ket qua.
-Dung lai chinh sach UKM da huan luyen (run_ukm_dcod.RESULTS_DIR) va cac vet dCoDel/DN-dCoD co san (runs 1..10).
-Ket qua: ukm_mo_rong.csv (hang = run x co che, 5 chi tieu). Bo qua dong da co (chay lai duoc sau khi Colab ngat).
 
-Chay (Colab):
-  import os; D="/content/drive/MyDrive/Colab/#sualuanan/data1"
-  os.environ["LUANAN_DATA_DIR"]=D; os.environ["LUANAN_TRACE_DIR"]=D+"/data2"; %cd {D}
-  !python3 ukm_mo_rong.py --stage run --methods keep_shield dn_dcod_khong_nhan_shield dn_dcod_shield --runs 1 2 3
-  !python3 ukm_mo_rong.py --stage report
-Online (Buoc 2): --methods dn_dcod_khong_nhan_online dn_dcod_online
-"""
 import os, sys, time, random, argparse
 import numpy as np, pandas as pd
 

@@ -1,10 +1,6 @@
 # -*- coding: utf-8 -*-
 """Phan tich HAM PHAN THUONG cua DN-dCoD (cong thuc 3.48) - CHI HIEN THI, KHONG LUU FILE.
-  R = -( b1*min(D/D_max,1) + b2*Loss + b3*(1 - min(Thr/C,1)) ),  beta phu thuoc nhan goi (Mice/Sheep/Elephant)
-  Hinh 1 (3D+2D): be mat R theo (tai rho, xac suat drop chu dong p) qua mo hinh hang doi M/M/1/K:
-          Khong nhan(=Sheep) | Mice | Elephant | p toi uu theo tai cho 3 nhan (be mat CONG, co diem toi uu)
-  Hinh 2 (2D 2x2): R theo do tre | R theo mat goi | R theo thong luong | "ty gia doi": do tre can giam / 1% mat goi them
-Chay:  %run ve_phan_thuong_3d.py
+  %run ve_phan_thuong_3d.py
 """
 import numpy as np
 import matplotlib.pyplot as plt

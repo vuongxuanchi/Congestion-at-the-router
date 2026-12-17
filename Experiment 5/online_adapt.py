@@ -1,21 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Buoc 2 - TU DIEU CHINH KHI CHAY (online adaptation) cho DN-dCoD.
 
-Y tuong: chinh sach da huan luyen (o 10 Mbps) KHONG bi dong bang; khi chay tren vet moi no
-tiep tuc hoc nhe bang chinh phan thuong cua moi truong:
-  - epsilon rat nho (mac dinh 0.01), toc do hoc nho (1e-4, thap hon luc huan luyen 1e-3),
-    cap nhat 1 lan moi 4 goi, bo nho kinh nghiem CHI chua kinh nghiem moi cua lan chay nay.
-  - PHUONG AN DU PHONG (rollback): chia dong goi thanh cua so 5000 goi; giu lai bo trong so
-    cho phan thuong TB cua so tot nhat tu truoc toi nay (ban dau = chinh sach dong bang).
-    Neu phan thuong cua so hien tai TUT qua `margin` (ty le) so voi cua so tot nhat -> khoi phuc
-    trong so tot nhat, xoa bo nho, va dem 1 lan rollback.
-  Luu y: cac cua so la cac doan vet khac nhau (tai khong dong deu) nen so sanh nay chi la LUOI AN TOAN
-  thuan thuc, khong phai kiem dinh thong ke; so lan rollback duoc in ra de doc ket qua.
-
-Dung qua eval_da_tai.py:  --methods dn_dcod_khong_nhan_online dn_dcod_online
-"""
 import copy
 import random
 import numpy as np

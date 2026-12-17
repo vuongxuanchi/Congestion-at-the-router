@@ -1,12 +1,5 @@
-"""[ctrl3 = bo TU DONG: lambda0=0,5, D_ref tu hieu chuan tu 5 cua so dau, lambda ket trong [0,4; 0,6]]
-Khac phuc 2 han che cua quet ctrl2 tren UKM: (1) chi 2 seed, chon sau khi biet ket qua; (2) chua so voi doi chung.
-Cach lam: CHOT TRUOC cau hinh tu quet (chay dev 2,3): cua so 500, buoc 0,2, D_ref 100 ms (= 0,1*D_max, mac dinh).
-Kiem tren cac run con lai 4..10 (n = 7, KHONG dung lai run 2,3 da dung de chon), so cap voi:
-  pref_fix50 (ukm2, lambda = 0,5), ctrl2 mac dinh (cua so 1000, buoc 0,1), chi bo bao ve 50 ms (keep_shield).
-Colab (moi lenh 1 cell; truoc do %cd {D}):
-  !python3 kiem_ctrl3.py --stage run                       # ~7 lan chay ctrl2, 1 cau hinh
-  !python3 kiem_ctrl3.py --stage report --shield_csv <duong dan csv co keep_shield nguong 50 ms>
-"""
+#[ctrl3 = bo TU DONG: lambda0=0,5, D_ref tu hieu chuan tu 5 cua so dau, lambda ket trong [0,4; 0,6]]
+
 import os, sys, argparse
 import numpy as np, pandas as pd
 D = os.environ.get("LUANAN_DATA_DIR", ".")

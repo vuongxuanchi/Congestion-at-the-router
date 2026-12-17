@@ -1,28 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Kiem thu DA TAI (chong tac nghen): replay cung chuoi goi NS-3 voi toc do nut co chai GIAM DAN,
-khong huan luyen lai. So sanh 4 phuong phap:
-    keep_all  = KEEP moi goi (DropTail dem 300 goi, cung bo may env - moc "khong dieu khien")
-    dcodel    = dCoDel offline (simulate_dcodel.py)
-    dn_dcod_khong_nhan, dn_dcod = chinh sach DQN da huan luyen (greedy, KHONG hoc them)
-Chinh sach duoc huan luyen o 10 Mbps => toc do khac 10 la phep thu TONG QUAT HOA / chong tac nghen.
 
-Ket qua luu tai <policy_dir>/da_tai_metrics.csv (dung CUNG --policy_dir cho ca run va report).
-
-Colab:
-  D="/content/drive/MyDrive/Colab/#sualuanan/data1"
-  import os; os.environ["LUANAN_DATA_DIR"]=D; os.environ["LUANAN_TRACE_DIR"]=D+"/data2"
-  %cd {D}
-  !python3 eval_da_tai.py --stage run --rates 10 8 6 --policy_dir {D}/results/dn_dcod_v2
-  !python3 eval_da_tai.py --stage report --policy_dir {D}/results/dn_dcod_v2
-
-  - Chay lai duoc sau khi Colab ngat: ket qua tung (toc do, seed, phuong phap) luu trong da_tai_metrics.csv.
-  - Toc do 10 Mbps DUNG LAI vet da co (dCoDel, 2 DN-dCoD); chi KEEP-all duoc chay moi.
-  - Vet trung gian ghi vao thu muc tam cuc bo roi xoa (khong lam day Drive).
-Luu y: replay la VONG HO (nguon khong giam toc khi mat goi) => mat goi o tai nang bi danh gia cao
-so voi TCP that; dung de SO SANH giua cac phuong phap, khong phai so tuyet doi.
-"""
 import os, sys, time, argparse, shutil, random
 import numpy as np
 import pandas as pd
@@ -60,15 +38,13 @@ def resolve_out(a):
 
 
 class KeepAgent:
-    """Luon KEEP (hanh dong 0): chi rot khi hang doi day -> DropTail 300 goi."""
+  
     def select_action(self, s, greedy=True):
         return 0
 
 
 class ShieldAgent:
-    """Bo bao ve toi thieu quanh chinh sach da huan luyen: neu sojourn UOC TINH (state[0]*100, ms)
-    vuot nguong thi ep DROP; nguong lay tu hang so thiet ke cua env (T_MAX_TARGET_MS), KHONG chinh
-    theo du lieu thu. Con lai giu nguyen quyet dinh cua DQN."""
+
     def __init__(self, base, thr_ms):
         self.base, self.thr, self.n_over, self.n_all = base, float(thr_ms), 0, 0
 

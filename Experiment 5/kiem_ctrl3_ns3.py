@@ -1,11 +1,5 @@
-"""ctrl3 (tu dong: lambda0=0,5; D_ref = 1,5 x trung vi tre 5 cua so dau; lambda ket trong [0,4; 0,6]) tren NS-3, 10 Mbps.
-GIU NGUYEN hang so da chot tren UKM (khong chinh lai): cua so 500, buoc 0,05 (xem pref_ctrl.C3_*). Kiem tra "mot cau hinh dung chung cho 2 mang".
-Seed chinh thuc 2..9, 11 (n = 9; seed 1 la seed phat trien, seed 10 la seed huan luyen -> loai).
-Colab (moi lenh 1 cell; truoc do %cd {D}):
-  !python3 kiem_ctrl3_ns3.py --stage run
-  !python3 kiem_ctrl3_ns3.py --stage report                                  # so voi lambda co dinh 0,5 va ctrl2 mac dinh
-  !python3 kiem_ctrl3_ns3.py --stage report --shield_csv <csv co keep_shield> # them doi chung bo bao ve (tuy chon)
-"""
+#ctrl3 (tu dong: lambda0=0,5; D_ref = 1,5 x trung vi tre 5 cua so dau; lambda ket trong [0,4; 0,6]) tren NS-3, 10 Mbps.
+
 import os, sys, argparse
 import numpy as np, pandas as pd
 D = os.environ.get("LUANAN_DATA_DIR", ".")

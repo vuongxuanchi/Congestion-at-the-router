@@ -2,17 +2,6 @@
 # -*- coding: utf-8 -*-
 """
 DIEU KHIEN THONG MINH BANG THAM SO UU TIEN (reward) cho DN-dCoD NHUNG NHAN FRCNC (NS-3 va UKM).
-KHONG thay chinh sach Chuong 4 (giu nguyen ket qua o 10 Mbps); day la bien the bo sung.
-
-Y tuong: 1 "nut" lambda in [0.1, 0.9] noi muc uu tien chong tre:
-    reward = -( a*beta1*D/Dmax + b*(beta2*Loss + beta3*(1-Thr/C)) ),  a = 2*lambda, b = 2*(1-lambda)
-    (beta1..3 van theo nhan Mice/Sheep/Elephant nhu Chuong 3; lambda=0.5 -> dung reward goc)
-DQN duoc huan luyen CO DIEU KIEN theo lambda (lambda la 1 dac trung cua state; doi ngau nhien moi 1000 goi,
-nhieu muc tai: NS-3 6/8/10 Mbps, doan ngau nhien 5000 goi; UKM doan nghen ngau nhien).
-Luc chay, 1 BO DIEU KHIEN DINH TRUOC (chi dung tin hieu quan sat duoc khi chay) chinh lambda:
-    moi W=1000 goi: tre_uoc_tinh_TB > D_REF  -> lambda += 0.1 ;  < 0.5*D_REF -> lambda -= 0.1 ;  kep [0.1,0.9]
-    D_REF = 0.1 * D_MAX  (NS-3: 20 ms; UKM: 100 ms).   KHONG chinh theo du lieu thu.
-Danh gia: lambda co dinh {0.2,0.5,0.8} (nut co tac dung that khong?) va bo dieu khien (pref_ctrl).
 
 Colab (D, bien moi truong, %cd nhu moi lan):
   NS-3:  !python3 pref_ctrl.py --data ns3 --stage train --cpu
@@ -58,8 +47,7 @@ class PrefMixin:
         return np.append(super()._current_state(), self.lam).astype(np.float32)
 
     def _reward(self, beta):
-        """Giong DCoDEnv._reward (3.48) nhung (i) beta nhan voi a=2*lam / b=2*(1-lam); (ii) so hang tre dung
-        (D/Dmax)^DELAY_POW (v1: pow=1; v2: 0.5 de tre vai chuc ms van co tin hieu hoc, khong bi chim boi mat goi)."""
+
         a, b = 2.0 * self.lam, 2.0 * (1.0 - self.lam)
         if getattr(self, "est_reward", False):
             est = sum(p["payload_size"] for p in self.queue) * 8 / self.rate_bps * 1000.0
@@ -113,7 +101,6 @@ def make_ukm_env(label_mode, rate_mbps, label_fn, variant=""):
 
 
 class CtrlAgent:
-    """Boc DQN: ghi lambda vao state; che do co dinh hoac bo dieu khien dinh truoc."""
     def __init__(self, base, env, lam0=0.5, adaptive=False, v2=False, d_ref_ms=None, v3=False):
         self.base, self.env, self.lam0, self.adaptive, self.v2, self.v3 = base, env, lam0, adaptive, v2, v3
         self.hist = []            # ctrl3: tre tung cua so de TU HIEU CHUAN D_ref

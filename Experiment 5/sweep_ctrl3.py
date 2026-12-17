@@ -1,11 +1,5 @@
-"""Quet 3 bien cua bo TU DONG ctrl3 -> tre va mat goi (khong huan luyen, chi kiem). D_ref khong con la bien (tu suy ra).
-3 bien: cua so W (goi), buoc lambda (C3_STEP), he so nguong kappa (C3_K: D_ref = kappa x trung vi tre 5 cua so dau).
-Chay (Colab, moi lenh 1 cell; truoc do: %cd {D}):
-  !python3 sweep_ctrl3.py --data ukm        # 27 cau hinh x 2 run ~ 1,8 gio  (them --seeds 2 de con ~0,9 gio)
-  !python3 sweep_ctrl3.py --data ns3        # 27 cau hinh x 2 seed ~ 3,9 gio (nen chay UKM truoc)
-Ngat/chay lai duoc: cau hinh/seed da xong se bo qua. Dung seed phat trien 2,3 (khong dung cac seed kiem 4..10 / 4..9,11).
-Ve: chay ve_ctrl3_sweep_3d.py (khong tham so).
-"""
+#Quet 3 bien cua bo TU DONG ctrl3 -> tre va mat goi (khong huan luyen, chi kiem). D_ref khong con la bien (tu suy ra).
+
 import os, sys, argparse
 import pandas as pd
 D = os.environ.get("LUANAN_DATA_DIR", ".")

@@ -1,6 +1,5 @@
-"""Bieu do 3D cua ctrl3 (tu dong): moi cham = 1 run/seed trong khong gian (tre, mat goi, thong luong); cham lon = trung binh.
-Doi chung: lambda co dinh 0,2/0,5/0,8 (duong bien lambda) va bo bao ve nguong co dinh. Chay thang file (khong can %run); tu tim so lieu.
-Chi hien thi (plt.show); dat bien moi truong SAVE_DIR neu muon luu PNG."""
+#Bieu do 3D cua ctrl3 (tu dong): moi cham = 1 run/seed trong khong gian (tre, mat goi, thong luong); cham lon = trung binh.
+
 import os, glob
 import numpy as np, pandas as pd
 import matplotlib.pyplot as plt

@@ -1,12 +1,5 @@
 """
-Thuc nghiem 3 - So sanh co che dieu khien hang doi (AQM), tinh truc tiep tu
-cac file vet goi tin NS-3 da co san (out_ip_header_{aqm}_seed{S}_run{R}.csv),
-KHONG can chay lai mo phong hay viet .cc moi cho cac co che chuan da co du
-lieu: DropTail, CoDel, FQ-CoDel, PIE, CAKE.
-
-CHUA co du lieu cho: dCoDel, DQN-dCoD, DN-dCoD (3 co che con lai do
-luan an tu de xuat/cai dat - can xac nhan rieng truoc khi lam tiep).
-
+So sanh co che dieu khien hang doi (AQM), 
 Tinh 5 chi tieu theo dung mo ta muc 4.3.2:
   - Do tre hang doi trung binh (D_bar)      : mean(d_queue_ms) tai DEQUEUE
   - Do dai hang doi trung binh (Q_bar)      : dinh luat Little = tong thoi gian cho cua cac goi / thoi luong

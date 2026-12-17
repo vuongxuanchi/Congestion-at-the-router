@@ -1,15 +1,12 @@
-
-plot_perseed_accuracy.py
-100%
-%matplotlib inline
+# %matplotlib inline   (chi dung trong Colab/Jupyter)
 
 import numpy as np
 import matplotlib.pyplot as plt
 
 seeds = np.arange(10)
 
-ns3_cnn  = [0.8868, 0.8854, 0.8817, 0.8853, 0.8872, 0.8845, 0.8850, 0.8825, 0.8868, 0.8849]
-ns3_wcnn = [0.8920, 0.8919, 0.8915, 0.8920, 0.8898, 0.8930, 0.8904, 0.8917, 0.8915, 0.8929]
+ns3_cnn  = [0.8874, 0.8848, 0.8861, 0.8851, 0.8895, 0.8845, 0.8868, 0.8839, 0.8865, 0.8889]
+ns3_wcnn = [0.8915, 0.8876, 0.8900, 0.8903, 0.8896, 0.8874, 0.8886, 0.8910, 0.8922, 0.8906]
 
 ukm_cnn  = [0.9592, 0.9750, 0.9950, 0.8834, 0.9808, 0.9567, 0.9800, 0.9883, 0.9717, 0.9750]
 ukm_wcnn = [0.9684, 0.9775, 0.9875, 0.9742, 0.9442, 0.9742, 0.9917, 0.9833, 0.9226, 0.9875]
@@ -42,4 +39,3 @@ print("NS3  CNN  mean=%.4f std=%.4f" % (np.mean(ns3_cnn), np.std(ns3_cnn)))
 print("NS3  WCNN mean=%.4f std=%.4f" % (np.mean(ns3_wcnn), np.std(ns3_wcnn)))
 print("UKM  CNN  mean=%.4f std=%.4f" % (np.mean(ukm_cnn), np.std(ukm_cnn)))
 print("UKM  WCNN mean=%.4f std=%.4f" % (np.mean(ukm_wcnn), np.std(ukm_wcnn)))
-Đang hiển thị plot_perseed_accuracy.py.

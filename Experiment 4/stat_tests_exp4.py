@@ -1,6 +1,3 @@
-
-stat_tests_exp4.py
-100%
 """
 Thuc nghiem 4 - Danh gia do tin cay thong ke (muc 4.2.4).
 
@@ -38,11 +35,11 @@ from scipy import stats
 
 ALPHA = 0.05
 
-# Gia tri accuracy test tung seed (seed 0..9) - nguon: plot_perseed_accuracy.py
+# Gia tri accuracy test tung seed (seed 0..9) - nguon: results/ns3-6_groupsplit/cnn_vs_wcnn_summary.json (Drive, 29/11/2026), lam tron 4 chu so
 PERSEED = {
     "NS-3": {
-        "CNN (ReLU)":     [0.8868, 0.8854, 0.8817, 0.8853, 0.8872, 0.8845, 0.8850, 0.8825, 0.8868, 0.8849],
-        "WCNN (Wav-KAN)": [0.8920, 0.8919, 0.8915, 0.8920, 0.8898, 0.8930, 0.8904, 0.8917, 0.8915, 0.8929],
+        "CNN (ReLU)":     [0.8874, 0.8848, 0.8861, 0.8851, 0.8895, 0.8845, 0.8868, 0.8839, 0.8865, 0.8889],
+        "WCNN (Wav-KAN)": [0.8915, 0.8876, 0.8900, 0.8903, 0.8896, 0.8874, 0.8886, 0.8910, 0.8922, 0.8906],
     },
     "UKMDDoSDN": {
         "CNN (ReLU)":     [0.9592, 0.9750, 0.9950, 0.8834, 0.9808, 0.9567, 0.9800, 0.9883, 0.9717, 0.9750],
@@ -271,4 +268,3 @@ if __name__ == "__main__":
         run_wide(a.wide_csv, higher_better=not a.lower_better)
     if not (a.cls or a.collect_aqm or a.collect_ablation or a.wide_csv):
         ap.print_help()
-Đang hiển thị stat_tests_exp4.py. 

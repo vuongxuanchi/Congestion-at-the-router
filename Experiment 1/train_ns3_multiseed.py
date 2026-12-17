@@ -8,6 +8,7 @@ Paste this into a Colab cell (after mounting Drive) or run as a script:
     !python train_ns3_multiseed.py
 """
 import os
+import re
 import json
 import time
 import math
@@ -30,7 +31,7 @@ import matplotlib.pyplot as plt
 
 DATA_DIR = os.environ.get("LUANAN_DATA_DIR", "/content/drive/MyDrive/Colab/#sualuanan/data1")
 NS3_SEQUENCE_FILE = os.environ.get("NS3_SEQUENCE_FILE", f"{DATA_DIR}/ns3_sequence_6.csv")
-RESULTS_DIR = f"{DATA_DIR}/results/ns3-6"
+RESULTS_DIR = f"{DATA_DIR}/results/ns3-6_groupsplit"   # STT4: thu muc moi, KHONG dung lai checkpoint/cache cu
 TRAINING_LOG_DIR = f"{RESULTS_DIR}/training_logs"
 MODELS_DIR = f"{RESULTS_DIR}/models"
 DATA_CACHE_DIR = f"{RESULTS_DIR}/data_cache"
@@ -94,8 +95,8 @@ def build_sequences(df: pd.DataFrame, seq_len: int):
 
 
 def prepare_ns3(seed: int = SPLIT_SEED, force: bool = False):
-    cache_path = Path(DATA_CACHE_DIR) / f"ns3_split_seed{seed}.npz"
-    meta_path = Path(DATA_CACHE_DIR) / f"ns3_split_seed{seed}_meta.json"
+    cache_path = Path(DATA_CACHE_DIR) / f"ns3_groupsplit_seed{seed}.npz"
+    meta_path = Path(DATA_CACHE_DIR) / f"ns3_groupsplit_seed{seed}_meta.json"
     if cache_path.exists() and not force:
         print(f"[data] using cached split {cache_path}")
         return np.load(cache_path), json.loads(meta_path.read_text())
@@ -113,17 +114,21 @@ def prepare_ns3(seed: int = SPLIT_SEED, force: bool = False):
 
     print(f"[data] building sequences (seq_len={SEQ_LEN}) ...")
     X, y, flow_ids = build_sequences(df, SEQ_LEN)
+    # STT4: nhom theo KHOA LUONG KICH BAN (bo tien to '<aqm>_run<k>_' khoi flow_id) de cung mot luong kich ban
+    # o 5 lan chay AQM khong roi vao hai tap khac nhau.
+    group_ids = np.array([re.sub(r"^.*?_run\d+_", "", str(f)) for f in flow_ids], dtype=object)
+    print(f"[data] so flow_id: {len(set(flow_ids))} | so nhom kich ban: {len(set(group_ids))}")
     print(f"[data] {X.shape[0]} samples, feature dim {X.shape[2]}")
 
     gss1 = GroupShuffleSplit(n_splits=1, train_size=0.70, random_state=seed)
-    train_idx, rest_idx = next(gss1.split(X, y, groups=flow_ids))
+    train_idx, rest_idx = next(gss1.split(X, y, groups=group_ids))
     gss2 = GroupShuffleSplit(n_splits=1, train_size=0.50, random_state=seed)
-    val_rel, test_rel = next(gss2.split(rest_idx, y[rest_idx], groups=flow_ids[rest_idx]))
+    val_rel, test_rel = next(gss2.split(rest_idx, y[rest_idx], groups=group_ids[rest_idx]))
     val_idx, test_idx = rest_idx[val_rel], rest_idx[test_rel]
 
-    assert set(flow_ids[train_idx]).isdisjoint(set(flow_ids[val_idx]))
-    assert set(flow_ids[train_idx]).isdisjoint(set(flow_ids[test_idx]))
-    assert set(flow_ids[val_idx]).isdisjoint(set(flow_ids[test_idx]))
+    assert set(group_ids[train_idx]).isdisjoint(set(group_ids[val_idx]))
+    assert set(group_ids[train_idx]).isdisjoint(set(group_ids[test_idx]))
+    assert set(group_ids[val_idx]).isdisjoint(set(group_ids[test_idx]))
 
     scaler = StandardScaler()
     train_flat = X[train_idx].reshape(-1, X.shape[2])

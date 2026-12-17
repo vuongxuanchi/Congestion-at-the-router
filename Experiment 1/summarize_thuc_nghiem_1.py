@@ -56,10 +56,7 @@ def load_frcnc_metrics(log_path, label):
 
 
 def check_test_flow_overlap(bo_a_sequence_csv, bo_b_window_csv, split_seed=42, train_size=0.70):
-    """Sanity check: does Bo B's own 'split==test' flow set match the flow set
-    that a fresh GroupShuffleSplit(seed=split_seed) would put in Bo A's test
-    fold? Prints an overlap percentage - run this once before trusting a
-    head-to-head RF/XGBoost/SVM vs CNN/WCNN/FRCNC comparison."""
+
     from sklearn.model_selection import GroupShuffleSplit
     dfb = pd.read_csv(bo_b_window_csv, usecols=["flow_id", "split"])
     test_flows_b = set(dfb.loc[dfb["split"] == "test", "flow_id"].unique())
@@ -171,8 +168,6 @@ def plot_comparison(rows, dataset_name):
 if __name__ == "__main__":
     import os
 
-    # Dan san duong dan theo dung cau truc ban dang dung. Sua truc tiep o day
-    # neu can, hoac ghi de bang !python summarize_thuc_nghiem_1.py --arg value.
     DATA_DIR = os.environ.get("LUANAN_DATA_DIR", "/content/drive/MyDrive/Colab/#sualuanan/data1")
     #SCALE20_DIR = "/content/drive/MyDrive/Colab/#sualuanan/scale_20"
     #SCALE6_DIR = "/content/drive/MyDrive/Colab/#sualuanan/scale_6"
@@ -199,11 +194,7 @@ if __name__ == "__main__":
     ap.add_argument("--out_csv", default=None)
     ap.add_argument("--check_overlap", nargs=2, metavar=("BO_A_SEQUENCE_CSV", "BO_B_WINDOW_CSV"),
                      default=None, help="optional: verify Bo A / Bo B test-set flow overlap first")
-    # parse_known_args (KHONG dung parse_args): khi dan thang code vao 1 o
-    # Colab/Jupyter (thay vi chay !python script.py ...), sys.argv chua san
-    # cac flag rieng cua kernel (vi du "-f .../kernel-....json"), khien
-    # parse_args() bao loi "required: --classical_ml_dir, --deep_dir" ngay
-    # ca khi ban khong co y dinh truyen tham so nao ca.
+
     args, _unknown = ap.parse_known_args()
 
     if args.check_overlap:

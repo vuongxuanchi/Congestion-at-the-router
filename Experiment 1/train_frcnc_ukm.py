@@ -1,27 +1,5 @@
 """
-FRCNC = Federated Averaging (FedAvg) of the WCNN traffic classifier across
-N simulated router "agents", each observing a disjoint subset of flows
-(no raw packet data ever leaves an agent - only model weights are
-exchanged, per Chuong 3 cong thuc 3.40 - Federated Logic).
-
-Design note / deviation from the literal Chuong 3 description: the thesis
-also describes a local/global Q-Table selecting the classification action
-via epsilon-greedy over a continuous state space. A tabular Q-table over
-a continuous multi-dimensional state is not tractable (this is exactly
-the ambiguity phan bien Nguyen Anh Linh raised: "FRCNC thuc chat lien ket
-trong so WCNN, tham so chinh sach hay Q-table?"). This script implements
-FRCNC as federated averaging of the WCNN's own weights (theta_i -> theta),
-with the WCNN's softmax output used directly as the classification
-decision - matching cong thuc (3.40) and Thuat toan 2's model-averaging
-step, without the separate tabular Q-table.
-
-Data note (UKMDDoSDN, real-world traffic - not tied to any NS-3 node
-count): N_AGENTS defaults to 6 simulated router agents. The dataset is
-much smaller than NS-3 (~5.6k train windows vs ~36k), so a large agent
-count would leave each agent with very little data; 6 keeps each agent's
-share reasonably sized while still exercising the federated-averaging
-mechanics across multiple agents.
-
+FRCNC = Federated Averaging (FedAvg) 
 Usage:
   python3 train_frcnc_ukm.py --n_agents 6 --n_rounds 100 --local_epochs 3 \
       --init_seed 0   # loads MODELS_DIR/ukm_wcnn_seed0/best.pt as the starting

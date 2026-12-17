@@ -41,9 +41,9 @@ import xgboost as xgb
 # ============================== CONFIG ======================================
 
 DATA_DIR = os.environ.get("LUANAN_DATA_DIR", "/content/drive/MyDrive/Colab/#sualuanan/data1")
-NS3_WINDOW_FILE = os.environ.get("NS3_WINDOW_FILE", f"{DATA_DIR}/ns3_window_1.csv")
+NS3_WINDOW_FILE = os.environ.get("NS3_WINDOW_FILE", f"{DATA_DIR}/ns3_window_6.csv")   # STT4: bo 259.267 cua so
 UKM_WINDOW_FILE = os.environ.get("UKM_WINDOW_FILE", f"{DATA_DIR}/ukm_window_2.csv")
-RESULTS_DIR_NS3 = f"{DATA_DIR}/results/ns3-6"
+RESULTS_DIR_NS3 = f"{DATA_DIR}/results/ns3-6_groupsplit"   # STT4
 RESULTS_DIR_UKM = f"{DATA_DIR}/results_ukm"
 
 SPLIT_SEED = 42        # same seed used everywhere else -> val carve-out is reproducible
@@ -98,6 +98,27 @@ def prepare_window_data(dataset: str):
         print(f"[data] filling NaN with 0 (UDP/single-packet windows): "
               f"{dict(na_before[na_before > 0])}")
         df[FEATURE_COLS] = df[FEATURE_COLS].fillna(0.0)
+
+    if dataset == "ns3":
+        # STT4: chia lai theo KHOA LUONG KICH BAN, 70/15/15, cung seed va cung quy trinh voi
+        # train_ns3_multiseed.py -> cung phan hoach nhom kich ban nhu CNN/WCNN/FRCNC.
+        import re
+        gid = df["flow_id"].map(lambda f: re.sub(r"^.*?_run\d+_", "", str(f))).to_numpy(dtype=object)
+        print(f"[data] so flow_id: {df['flow_id'].nunique()} | so nhom kich ban: {len(set(gid))}")
+        g1 = GroupShuffleSplit(n_splits=1, train_size=0.70, random_state=SPLIT_SEED)
+        tr_i, rest_i = next(g1.split(df, groups=gid))
+        g2 = GroupShuffleSplit(n_splits=1, train_size=0.50, random_state=SPLIT_SEED)
+        va_rel, te_rel = next(g2.split(rest_i, groups=gid[rest_i]))
+        train_df = df.iloc[tr_i].reset_index(drop=True)
+        val_df = df.iloc[rest_i[va_rel]].reset_index(drop=True)
+        test_df = df.iloc[rest_i[te_rel]].reset_index(drop=True)
+        assert set(gid[tr_i]).isdisjoint(set(gid[rest_i]))
+        print(f"[data] NS-3 group split: n_train={len(train_df)} n_val={len(val_df)} n_test={len(test_df)} "
+              f"(ky vong 181323/38963/38981 neu cung phan hoach voi CNN/WCNN)")
+        Xtr, ytr = train_df[FEATURE_COLS].to_numpy(dtype=np.float64), train_df["label_code"].to_numpy()
+        Xval, yval = val_df[FEATURE_COLS].to_numpy(dtype=np.float64), val_df["label_code"].to_numpy()
+        Xte, yte = test_df[FEATURE_COLS].to_numpy(dtype=np.float64), test_df["label_code"].to_numpy()
+        return (Xtr, ytr), (Xval, yval), (Xte, yte)
 
     train_full = df[df["split"] == "train"].reset_index(drop=True)
     test_df = df[df["split"] == "test"].reset_index(drop=True)

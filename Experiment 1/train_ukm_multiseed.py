@@ -1,10 +1,7 @@
 """
 CNN vs WCNN (Wav-KAN) traffic classification on UKMDDoSDN packet-sequence data.
 Runs each model 10 times (different seeds), saves a checkpoint per run
-(resumable if Colab disconnects), then aggregates mean +/- std and plots
-accuracy/loss curves with the std band.
-
-Paste this into a Colab cell (after mounting Drive) or run as a script:
+(resumable if Colab disconnects)
     !python train_ukm_multiseed.py
 """
 import os
@@ -147,12 +144,7 @@ def prepare_ukm(seed: int = SPLIT_SEED, force: bool = False):
 
 
 class WaveletKANActivation(nn.Module):
-    """Multi-wavelet Wav-KAN activation: N_WAVELETS learnable Mexican-Hat components
-    per channel (each with its own scale/translation/mixing weight), summed, plus a
-    smooth SiLU base term. A single wavelet per channel can only represent one
-    "bump" in the activation curve; stacking a small mixture lets each channel learn
-    a richer, multi-modal nonlinearity - closer to the original KAN idea of combining
-    basis functions - while staying cheap (a few hundred extra scalars per layer)."""
+
 
     def __init__(self, num_channels: int, n_wavelets: int = 3):
         super().__init__()
@@ -223,10 +215,7 @@ def build_model(name: str, in_features: int, num_classes: int = 3):
 
 
 def build_optimizer(model, lr_main=LR, lr_wavkan=LR_WAVKAN, weight_decay=WEIGHT_DECAY):
-    """Separate param groups: Wav-KAN activation params get their own (lower) LR
-    and no weight decay (decaying scale/translation toward 0 would distort the
-    wavelet shape); BatchNorm params also get no weight decay (standard practice).
-    """
+
     wavkan_params, decay_params, no_decay_params = [], [], []
     for module in model.modules():
         if isinstance(module, WaveletKANActivation):
@@ -250,8 +239,7 @@ def build_optimizer(model, lr_main=LR, lr_wavkan=LR_WAVKAN, weight_decay=WEIGHT_
 
 
 def build_scheduler(optimizer, total_epochs, warmup_epochs=WARMUP_EPOCHS, min_lr_ratio=MIN_LR_RATIO):
-    """Linear warm-up for `warmup_epochs`, then cosine decay down to `min_lr_ratio` * base LR.
-    Works per param-group (each group's own base LR is scaled by the same factor)."""
+
     def lr_lambda(epoch):
         if warmup_epochs > 0 and epoch < warmup_epochs:
             return (epoch + 1) / warmup_epochs

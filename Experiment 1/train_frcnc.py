@@ -52,7 +52,7 @@ import matplotlib.pyplot as plt
 
 DATA_DIR = os.environ.get("LUANAN_DATA_DIR", "/content/drive/MyDrive/Colab/#sualuanan/data1")
 NS3_SEQUENCE_FILE = os.environ.get("NS3_SEQUENCE_FILE", f"{DATA_DIR}/ns3_sequence_6.csv")
-RESULTS_DIR = f"{DATA_DIR}/results/ns3-6"
+RESULTS_DIR = f"{DATA_DIR}/results/ns3-6_groupsplit"   # STT4: cung thu muc voi train_ns3_multiseed.py (WCNN best.pt moi nam o day)
 TRAINING_LOG_DIR = f"{RESULTS_DIR}/training_logs"
 MODELS_DIR = f"{RESULTS_DIR}/models"
 DATA_CACHE_DIR = f"{RESULTS_DIR}/data_cache"
@@ -132,10 +132,14 @@ def prepare_ns3(seed: int = SPLIT_SEED, force: bool = False):
     print(f"[data] building sequences (seq_len={SEQ_LEN}) ...")
     X, y, flow_ids = build_sequences(df, SEQ_LEN)
 
+    # STT4: chia theo KHOA LUONG KICH BAN (bo tien to ..._runN_) de cung mot luong kich ban khong nam o hai tap
+    import re
+    group_ids = np.array([re.sub(r"^.*?_run\d+_", "", str(f)) for f in flow_ids], dtype=object)
+    print(f"[data] so flow_id: {len(set(flow_ids))} | so nhom kich ban: {len(set(group_ids))}")
     gss1 = GroupShuffleSplit(n_splits=1, train_size=0.70, random_state=seed)
-    train_idx, rest_idx = next(gss1.split(X, y, groups=flow_ids))
+    train_idx, rest_idx = next(gss1.split(X, y, groups=group_ids))
     gss2 = GroupShuffleSplit(n_splits=1, train_size=0.50, random_state=seed)
-    val_rel, test_rel = next(gss2.split(rest_idx, y[rest_idx], groups=flow_ids[rest_idx]))
+    val_rel, test_rel = next(gss2.split(rest_idx, y[rest_idx], groups=group_ids[rest_idx]))
     val_idx, test_idx = rest_idx[val_rel], rest_idx[test_rel]
 
     scaler = StandardScaler()
@@ -344,6 +348,13 @@ def fedavg_aggregate(local_states, sample_counts):
     return avg_state
 
 
+TAG = ""   # hau to ten luu (--tag), de cac lan chay khac nhau khong ghi de len nhau
+
+
+def _sfx(init_seed):
+    return ("" if init_seed >= 0 else "_randinit") + (f"_{TAG}" if TAG else "")
+
+
 def run_frcnc(n_agents=N_AGENTS, n_rounds=N_ROUNDS, local_epochs=LOCAL_EPOCHS,
               init_seed=0, run_seed=0, job_name=None):
     # run_seed dieu khien tinh ngau nhien CUA CHINH FRCNC (thu tu xao tron du
@@ -355,7 +366,7 @@ def run_frcnc(n_agents=N_AGENTS, n_rounds=N_ROUNDS, local_epochs=LOCAL_EPOCHS,
     torch.manual_seed(run_seed)
     np.random.seed(run_seed)
 
-    job_name = job_name or f"frcnc_ns3_agents{n_agents}_seed{run_seed}"
+    job_name = job_name or f"frcnc_ns3_agents{n_agents}{_sfx(init_seed)}_seed{run_seed}"   # init_seed < 0: khoi tao ngau nhien, khong dung WCNN tap trung
     ckpt_path = Path(FRCNC_DIR) / f"{job_name}_latest.pt"
     log_path = Path(FRCNC_DIR) / f"{job_name}_log.json"
 
@@ -375,8 +386,10 @@ def run_frcnc(n_agents=N_AGENTS, n_rounds=N_ROUNDS, local_epochs=LOCAL_EPOCHS,
     global_model = WCNN2WavKAN(in_features=meta["n_features"]).to(DEVICE)
 
     # --- start from the WCNN you already trained (centralized), if available ---
-    init_ckpt = Path(MODELS_DIR) / f"wcnn_seed{init_seed}" / "best.pt"
-    if init_ckpt.exists():
+    init_ckpt = Path(MODELS_DIR) / f"wcnn_seed{max(init_seed, 0)}" / "best.pt"
+    if init_seed < 0:
+        print(f"[{job_name}] --init_seed {init_seed}: KHOI TAO NGAU NHIEN (khong dung WCNN tap trung)")
+    elif init_ckpt.exists():
         ck = torch.load(init_ckpt, map_location=DEVICE)
         try:
             global_model.load_state_dict(ck["model_state"])
@@ -462,10 +475,10 @@ def run_frcnc(n_agents=N_AGENTS, n_rounds=N_ROUNDS, local_epochs=LOCAL_EPOCHS,
     # can "test_metrics") de summarize_thuc_nghiem_1.py's load_seeded_metrics
     # co the tinh mean+/-std qua nhieu seed cho FRCNC giong het cach lam voi
     # CNN/WCNN, khong can sua gi them o script tong hop.
-    standard_log_path = Path(RESULTS_DIR) / "training_logs" / f"frcnc_seed{run_seed}.json"
+    standard_log_path = Path(RESULTS_DIR) / "training_logs" / f"frcnc{_sfx(init_seed)}_seed{run_seed}.json"
     standard_log_path.parent.mkdir(parents=True, exist_ok=True)
     standard_log_path.write_text(json.dumps({
-        "job_name": f"frcnc_seed{run_seed}", "model_type": "frcnc", "run_seed": run_seed,
+        "job_name": f"frcnc{_sfx(init_seed)}_seed{run_seed}", "model_type": "frcnc", "run_seed": run_seed,
         "test_metrics": metrics,
     }, indent=2))
 
@@ -512,7 +525,7 @@ def run_multiseed(n_agents=N_AGENTS, n_rounds=N_ROUNDS, local_epochs=LOCAL_EPOCH
         summary[f"f1_{c}_mean"] = float(np.mean(per_class_f1[c]))
         summary[f"f1_{c}_std"] = float(np.std(per_class_f1[c]))
 
-    csv_path = Path(RESULTS_DIR) / f"frcnc_agents{n_agents}_metrics_summary.csv"
+    csv_path = Path(RESULTS_DIR) / f"frcnc_agents{n_agents}{_sfx(init_seed)}_metrics_summary.csv"
     pd.DataFrame([summary]).to_csv(csv_path, index=False)
     print(f"\nsaved -> {csv_path}")
     return results, summary
@@ -550,7 +563,9 @@ if __name__ == "__main__":
                      help="which wcnn_seed{N}/best.pt (from train_ns3_multiseed.py) to start from")
     ap.add_argument("--n_seeds", type=int, default=N_SEEDS,
                      help="e.g. --n_seeds 1 for a quick single run (old behaviour)")
+    ap.add_argument("--tag", type=str, default="", help="hau to ten luu, vd --tag r300 -> frcnc_ns3_agents50_randinit_r300_seed0")
     cli_args, _unknown = ap.parse_known_args()
+    TAG = cli_args.tag
 
     results, summary = run_multiseed(n_agents=cli_args.n_agents, n_rounds=cli_args.n_rounds,
                                       local_epochs=cli_args.local_epochs, init_seed=cli_args.init_seed,

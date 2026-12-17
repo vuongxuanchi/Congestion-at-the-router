@@ -1,0 +1,115 @@
+==================== FRCNC seed 1/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed0] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed0] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed0] resuming from round 16
+[frcnc_ns3_agents50_seed0] FINAL (best-round global model) test_acc=0.8921
+    macro P/R/F1 = 0.8845 / 0.8836 / 0.8840
+    Mice       P=0.8453 R=0.8373 F1=0.8413 support=8373
+    Sheep      P=0.8803 R=0.8680 F1=0.8741 support=15173
+    Elephant   P=0.9279 R=0.9454 F1=0.9366 support=15435
+
+==================== FRCNC seed 2/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed1] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed1] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed1] FINAL (best-round global model) test_acc=0.8916
+    macro P/R/F1 = 0.8841 / 0.8831 / 0.8835
+    Mice       P=0.8450 R=0.8364 F1=0.8406 support=8373
+    Sheep      P=0.8804 R=0.8669 F1=0.8736 support=15173
+    Elephant   P=0.9269 R=0.9460 F1=0.9363 support=15435
+
+==================== FRCNC seed 3/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed2] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed2] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed2] FINAL (best-round global model) test_acc=0.8921
+    macro P/R/F1 = 0.8844 / 0.8836 / 0.8840
+    Mice       P=0.8447 R=0.8375 F1=0.8411 support=8373
+    Sheep      P=0.8808 R=0.8677 F1=0.8742 support=15173
+    Elephant   P=0.9278 R=0.9457 F1=0.9367 support=15435
+
+==================== FRCNC seed 4/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed3] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed3] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed3] FINAL (best-round global model) test_acc=0.8919
+    macro P/R/F1 = 0.8842 / 0.8836 / 0.8839
+    Mice       P=0.8442 R=0.8379 F1=0.8410 support=8373
+    Sheep      P=0.8810 R=0.8670 F1=0.8739 support=15173
+    Elephant   P=0.9276 R=0.9458 F1=0.9366 support=15435
+
+==================== FRCNC seed 5/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed4] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed4] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed4] FINAL (best-round global model) test_acc=0.8918
+    macro P/R/F1 = 0.8841 / 0.8834 / 0.8837
+    Mice       P=0.8442 R=0.8378 F1=0.8410 support=8373
+    Sheep      P=0.8809 R=0.8668 F1=0.8738 support=15173
+    Elephant   P=0.9274 R=0.9457 F1=0.9365 support=15435
+
+==================== FRCNC seed 6/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed5] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed5] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed5] FINAL (best-round global model) test_acc=0.8917
+    macro P/R/F1 = 0.8841 / 0.8831 / 0.8836
+    Mice       P=0.8448 R=0.8358 F1=0.8402 support=8373
+    Sheep      P=0.8800 R=0.8678 F1=0.8738 support=15173
+    Elephant   P=0.9277 R=0.9456 F1=0.9366 support=15435
+
+==================== FRCNC seed 7/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed6] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed6] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed6] FINAL (best-round global model) test_acc=0.8916
+    macro P/R/F1 = 0.8840 / 0.8831 / 0.8835
+    Mice       P=0.8450 R=0.8369 F1=0.8409 support=8373
+    Sheep      P=0.8809 R=0.8656 F1=0.8732 support=15173
+    Elephant   P=0.9260 R=0.9467 F1=0.9363 support=15435
+
+==================== FRCNC seed 8/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed7] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed7] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed7] FINAL (best-round global model) test_acc=0.8915
+    macro P/R/F1 = 0.8840 / 0.8831 / 0.8834
+    Mice       P=0.8447 R=0.8369 F1=0.8408 support=8373
+    Sheep      P=0.8808 R=0.8662 F1=0.8734 support=15173
+    Elephant   P=0.9264 R=0.9461 F1=0.9361 support=15435
+
+==================== FRCNC seed 9/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed8] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed8] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed8] FINAL (best-round global model) test_acc=0.8922
+    macro P/R/F1 = 0.8847 / 0.8836 / 0.8841
+    Mice       P=0.8457 R=0.8371 F1=0.8414 support=8373
+    Sheep      P=0.8803 R=0.8683 F1=0.8743 support=15173
+    Elephant   P=0.9280 R=0.9455 F1=0.9367 support=15435
+
+==================== FRCNC seed 10/10 ====================
+[data] using cached split /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/data_cache/ns3_split_seed42_frcnc.npz
+[frcnc_ns3_agents50_seed9] agent sample counts: min=3472 max=3752 mean=3626
+[frcnc_ns3_agents50_seed9] initialized global model from /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/models/wcnn_seed0/best.pt
+[frcnc_ns3_agents50_seed9] FINAL (best-round global model) test_acc=0.8919
+    macro P/R/F1 = 0.8843 / 0.8835 / 0.8839
+    Mice       P=0.8445 R=0.8376 F1=0.8410 support=8373
+    Sheep      P=0.8803 R=0.8676 F1=0.8739 support=15173
+    Elephant   P=0.9281 R=0.9454 F1=0.9366 support=15435
+
+====================================================================================================
+FRCNC SUMMARY (mean +/- std qua 10 seed) -- 50 agents
+====================================================================================================
+Accuracy    = 0.8919 +/- 0.0002
+P(macro)    = 0.8842 +/- 0.0002
+R(macro)    = 0.8834 +/- 0.0002
+F1(macro)   = 0.8838 +/- 0.0002
+F1(weighted)= 0.8916 +/- 0.0002
+  F1[Mice      ] = 0.8409 +/- 0.0003
+  F1[Sheep     ] = 0.8738 +/- 0.0003
+  F1[Elephant  ] = 0.9365 +/- 0.0002
+
+saved -> /content/drive/MyDrive/Colab/#sualuanan/data1/results/ns3-6_groupsplit/frcnc_agents50_metrics_summary.csv
+Figure(1200x450)

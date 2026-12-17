@@ -1,13 +1,5 @@
 """
-Gop chung 2 phep kiem tra DO TONG QUAT HOA (analyze_generalization.py +
-analyze_generalization_deep.py) thanh MOT lan chay duy nhat, ra 2 bieu do
-lon (NS-3 -> UKM, UKM -> NS-3), moi bieu do ve ca 6 mo hinh: RF, XGBoost,
-SVM (Bo B - dac trung theo cua so) va CNN, WCNN, FRCNC (Bo A - chuoi goi
-tin). Dung bieu do DUONG NOI 2 DIEM (slope chart): moi mo hinh la 1 duong
-noi accuracy "cung bo" -> accuracy "bo khac" - do doc cang lon nghia la
-tong quat hoa cang kem, duong cang nam ngang nghia la mo hinh giu duoc
-kha nang phan loai ngay ca khi gap du lieu chua tung thay.
-
+DO TONG QUAT HOA (analyze_generalization.py +
 Usage:
   python3 analyze_generalization_all.py --n_seeds 10 --epochs 15
 """
